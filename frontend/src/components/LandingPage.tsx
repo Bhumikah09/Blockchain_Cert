@@ -25,52 +25,68 @@ export function LandingPage() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-md border-b border-white/20 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center space-x-2"
-            >
-              <img
-  src="https://i.imgur.gg/d8YmEE7-ChainOwl-removebg-preview.png"
-  alt="Logo"
-  className="w-8 h-8 rounded-lg object-cover"
-/>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="flex justify-between items-center h-16">
 
-              <span className="text-xl font-semibold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                ChainOwl
-              </span>
-            </motion.div>
+      {/* Logo + Title */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="flex items-center space-x-2"
+      >
+        <img
+          src="https://i.imgur.gg/d8YmEE7-ChainOwl-removebg-preview.png"
+          alt="Logo"
+          className="w-8 h-8 rounded-lg object-cover"
+        />
 
-            <div className="flex items-center space-x-4">
-              {user && (
-                <span className="text-sm text-gray-600">Welcome, {user.userId}</span>
-              )}
-              {user ? (
-                <div className="flex space-x-2">
-                  {user.isAdmin && (
-                    <Link to="/admin">
-                      <Button variant="outline" size="sm">
-                        Admin Dashboard
-                      </Button>
-                    </Link>
-                  )}
-                  <Button variant="outline" size="sm" onClick={logout}>
-                    Logout
-                  </Button>
-                </div>
-              ) : (
-                <Link to="/login">
-                  <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700">
-                    Login
-                  </Button>
-                </Link>
-              )}
-            </div>
+        <span className="text-xl font-semibold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          ChainOwl
+        </span>
+      </motion.div>
+
+      {/* Right Section */}
+      <div className="flex items-center space-x-4">
+        {user && (
+          <span className="text-sm text-gray-600">Welcome, {user.name}</span>
+        )}
+
+        {user ? (
+          <div className="flex space-x-2">
+
+            {/* NEW Certificates Button */}
+            <Link to="/profile">
+              <Button variant="outline" size="sm">
+                Certificates
+              </Button>
+            </Link>
+
+            {/* Admin Dashboard */}
+            {user.isAdmin && (
+              <Link to="/admin">
+                <Button variant="outline" size="sm">
+                  Admin Dashboard
+                </Button>
+              </Link>
+            )}
+
+            {/* Logout */}
+            <Button variant="outline" size="sm" onClick={logout}>
+              Logout
+            </Button>
           </div>
-        </div>
-      </header>
+        ) : (
+          <Link to="/login">
+            <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700">
+              Login
+            </Button>
+          </Link>
+        )}
+      </div>
+    </div>
+  </div>
+</header>
+
 
       {/* Hero Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
